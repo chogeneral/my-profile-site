@@ -1,0 +1,182 @@
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardHover {
+    0% {
+        transform: translateY(-10px) rotateY(0deg) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) rotateY(5deg) scale(1.01);
+    }
+    100% {
+        transform: translateY(-20px) rotateY(0deg) scale(1.02);
+    }
+}
+
+@keyframes imageZoom {
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    to {
+        transform: scale(1.1);
+        filter: brightness(1.2);
+    }
+}
+
+/* Global Styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Fade-in Animation for Sections */
+.fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Navigation Bar Scroll Effect */
+#navbar {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition: box-shadow 0.3s ease-out;
+}
+
+#navbar.scrolled {
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+    background-color: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Navigation Links */
+.nav-link {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to right, #06b6d4, #facc15, #ec4899, #22c55e);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: #06b6d4;
+}
+
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Skill Cards - Hover Effect */
+.skill-card {
+    transition: all 0.3s ease;
+    transform: translateY(0);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.skill-card:hover {
+    transform: translateY(-15px) rotate(0deg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Portfolio Cards */
+.portfolio-card {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    perspective: 1000px;
+}
+
+.portfolio-card:hover {
+    animation: cardHover 0.6s ease-out forwards;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.portfolio-card img {
+    transition: all 0.6s ease;
+    display: block;
+}
+
+.portfolio-card:hover img {
+    animation: imageZoom 0.6s ease forwards;
+}
+
+/* Mobile Menu */
+#mobile-menu {
+    animation: slideInDown 0.3s ease-out;
+}
+
+/* Smooth Scrolling */
+a[href^="#"] {
+    text-decoration: none;
+}
+
+/* Button Effects */
+button, a[class*="bg-gradient"], .inline-block[href*="mailto"] {
+    transition: all 0.3s ease;
+}
+
+/* Accessibility - Focus States */
+a:focus, button:focus {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+/* Loading animation (for future use) */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Print Styles */
+@media print {
+    #navbar,
+    #mobile-menu-btn {
+        display: none;
+    }
+}
+
+/* Dark mode support (future enhancement) */
+@media (prefers-color-scheme: dark) {
+    /* Can add dark mode styles here */
+}
